@@ -1,3 +1,7 @@
+/*
+ * [build] Recommend re-arranging to put YOUR files towards the bottom 
+ * (exception being that the corresponding header should always come first)
+*/
 #include "DungeonGenerator.h"
 #include "RoomBase.h"
 #include "Components/ArrowComponent.h"
@@ -6,6 +10,7 @@
 
 ADungeonGenerator::ADungeonGenerator()
 {
+	/* @review [logic] Prefer SetRootComponent over direct field assignment for this case */
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 }
 
@@ -19,6 +24,8 @@ void ADungeonGenerator::GenerateDungeon()
 {
 	if (StartRoom == nullptr || Rooms.Num() == 0)
 	{
+		/* @review [log] Should this warn that Start room is NOT YET set? */
+		/* @review [log] Missing feedback for when the user has not provided rooms */
 		UE_LOG(LogTemp, Warning, TEXT("DungeonGenerator: Star Room Set!~"));
 		return;
 	}
@@ -28,13 +35,14 @@ void ADungeonGenerator::GenerateDungeon()
 
 	
 	ARoomBase* FirstRoom = GetWorld()->SpawnActor<ARoomBase>(StartRoom, GetActorLocation(), GetActorRotation());
+	/* @review [debug] Use an assertion here if FirstRoom should never be null */
 	if (FirstRoom == nullptr)
 	{
 		return;
 	}
 	PlacedRooms.Add(FirstRoom);
 	OpenExits.Append(FirstRoom->GetExits());
-
+	
 	while (PlacedRooms.Num() < MaxRooms && OpenExits.Num() > 0)
 	{
 		int32 ExitIndex = FMath::RandRange(0, OpenExits.Num() - 1);
@@ -108,6 +116,7 @@ bool ADungeonGenerator::IsOverlapping(ARoomBase* NewRoom, TArray<ARoomBase*> Pla
 
 void ADungeonGenerator::SpawnWall(USceneComponent* Exit)
 {
+	/* @review [debug] Use assert if Wall should never be null */
 	if (Wall == nullptr)
 	{
 		return;
