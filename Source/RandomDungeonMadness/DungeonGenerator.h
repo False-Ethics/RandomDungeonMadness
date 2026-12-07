@@ -16,6 +16,9 @@ public:
 
 	UPROPERTY(EditAnywhere, Category = "Dungeon")
 	TSubclassOf<ARoomBase> StartRoom;
+	
+	UPROPERTY(EditAnywhere, Category = "Dungeon")
+	TSubclassOf<ARoomBase> EndRoom;
 
 	UPROPERTY(EditAnywhere, Category = "Dungeon")
 	TArray<TSubclassOf<ARoomBase>> Rooms;
