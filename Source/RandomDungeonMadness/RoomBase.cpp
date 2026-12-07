@@ -5,6 +5,7 @@
 ARoomBase::ARoomBase()
 {
 	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+	/* @review [logic] Prefer SetRootComponent over direct field assignment for this case */
 	RootComponent = Root;
 
 	Direction = CreateDefaultSubobject<UArrowComponent>(TEXT("Direction"));
@@ -36,6 +37,7 @@ TArray<UPrimitiveComponent*> ARoomBase::GetOverlapShapes()
 	TArray<UPrimitiveComponent*> Shapes;
 	for (USceneComponent* Child : ChildComponents)
 	{
+		/* @review [design] Instantiate Shope variable in if statement to limit scope */
 		UPrimitiveComponent* Shape = Cast<UPrimitiveComponent>(Child);
 		if (Shape != nullptr)
 		{
