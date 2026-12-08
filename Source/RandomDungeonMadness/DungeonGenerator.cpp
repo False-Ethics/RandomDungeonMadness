@@ -1,12 +1,10 @@
-/*
- * @review [build] Recommend re-arranging to put YOUR files towards the bottom
- * (exception being that the corresponding header should always come first)
-*/
+//@review [build] Recommend re-arranging to put YOUR files towards the bottom: COMPLETED!!!
 #include "DungeonGenerator.h"
-#include "RoomBase.h"
 #include "Components/ArrowComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Engine/World.h"
+#include "RoomBase.h"
+
 
 ADungeonGenerator::ADungeonGenerator()
 {
@@ -24,9 +22,9 @@ void ADungeonGenerator::GenerateDungeon()
 {
 	if (StartRoom == nullptr || Rooms.Num() == 0)
 	{
-		/* @review [log] Should this warn that Start room is NOT YET set? */
-		/* @review [log] Missing feedback for when the user has not provided rooms */
-		UE_LOG(LogTemp, Warning, TEXT("DungeonGenerator: Star Room Set!~"));
+		/* @review [log] (2) COMPLETED!!! */
+		UE_LOG(LogTemp, Warning, TEXT("DungeonGenerator: PuhLease set start room! "));
+		UE_LOG(LogTemp, Warning, TEXT("DungeonGenerator: PuhLease Provide room list "));
 		return;
 	}
 
@@ -58,8 +56,8 @@ void ADungeonGenerator::GenerateDungeon()
 		}
 
 		ARoomBase* DefaultRoom = Rooms[RoomIndex]->GetDefaultObject<ARoomBase>();
-		FVector ArrowOffset = DefaultRoom->Direction->GetRelativeLocation();
-		float ArrowYaw = DefaultRoom->Direction->GetRelativeRotation().Yaw;
+		FVector ArrowOffset = DefaultRoom->GetDirection()->GetRelativeLocation();
+		float ArrowYaw = DefaultRoom->GetDirection()->GetRelativeRotation().Yaw;
 
 		FRotator Rotation = FRotator(0.f, Exit->GetComponentRotation().Yaw - ArrowYaw, 0.f);
 		FVector Location = Exit->GetComponentLocation() - Rotation.RotateVector(ArrowOffset);

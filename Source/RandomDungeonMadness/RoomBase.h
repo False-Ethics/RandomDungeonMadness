@@ -7,36 +7,29 @@
 class UArrowComponent;
 class UPrimitiveComponent;
 
-
-
-
 UCLASS()
 class RANDOMDUNGEONMADNESS_API ARoomBase : public AActor
 {
 	GENERATED_BODY()
-
 public:
 	ARoomBase();
 
-/* @review [design] Move components to private
- *
- * Actors components should not be assigned to from outside of this class if
- * owned and initialized by this actor
- */
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	USceneComponent* Root;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	UArrowComponent* Direction;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	USceneComponent* ExitsFolder;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	USceneComponent* OverlapFolder;
+	//@review [design] Move components to private: COMPLETED!!!
+	UArrowComponent* GetDirection() const { return Direction; }
 
 	TArray<USceneComponent*> GetExits();
-
 	TArray<UPrimitiveComponent*> GetOverlapShapes();
+
+private:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	USceneComponent* Root;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	UArrowComponent* Direction;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	USceneComponent* ExitsFolder;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	USceneComponent* OverlapFolder;
 };
