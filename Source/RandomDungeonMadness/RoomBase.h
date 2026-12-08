@@ -18,6 +18,12 @@ class RANDOMDUNGEONMADNESS_API ARoomBase : public AActor
 public:
 	ARoomBase();
 
+/* @review [design] Move components to private
+ *
+ * Actors components should not be assigned to from outside of this class if
+ * owned and initialized by this actor
+ */
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	USceneComponent* Root;
 
